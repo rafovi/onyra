@@ -129,21 +129,45 @@
     buildSelects();
 
     $$('[data-reveal], [data-split], [data-observe]').forEach(el => io.observe(el));
+    watchImages();
     updateCalc(true);
     updateWorks();
   }
 
   /* ---------- Появление при прокрутке ---------- */
+  // Анимация блока стартует только когда его фото уже загружены, иначе фото «выскакивает» без анимации
+  function whenImagesReady(el, cb) {
+    const imgs = $$('img', el).filter(i => !i.complete);
+    if (!imgs.length) return cb();
+    let left = imgs.length, done = false;
+    const finish = () => { if (!done) { done = true; cb(); } };
+    imgs.forEach(i => {
+      i.loading = 'eager';
+      const one = () => { if (--left <= 0) finish(); };
+      i.addEventListener('load', one, { once: true });
+      i.addEventListener('error', one, { once: true });
+    });
+    setTimeout(finish, 4000); // на очень медленном интернете не ждём вечно
+  }
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
-      e.target.classList.add('in');
-      $$('[data-count]', e.target).forEach(countUp);
-      if (e.target.classList.contains('ba')) baHint();
-      io.unobserve(e.target);
+      const el = e.target;
+      io.unobserve(el);
+      whenImagesReady(el, () => {
+        el.classList.add('in');
+        $$('[data-count]', el).forEach(countUp);
+        if (el.classList.contains('ba')) baHint();
+      });
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
   io.observe($('.footer__giant'));
+
+  // Фото начинают скачиваться заранее — за ~1.5 экрана до того, как до них долистают
+  const preIO = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.loading = 'eager'; preIO.unobserve(e.target); } });
+  }, { rootMargin: '1400px 0px' });
+  const watchImages = () => $$('img[loading="lazy"]').forEach(i => preIO.observe(i));
 
   function countUp(el) {
     if (el.dataset.done) return; el.dataset.done = 1;
