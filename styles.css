@@ -183,7 +183,7 @@ body.menu-open .menu__nav span { transform: none; }
 .in [data-chars] .ch, [data-chars].in .ch { transform: none; opacity: 1; }
 
 /* ============ 1. Главный экран ============ */
-.hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; padding: 120px 0 clamp(40px, 6vw, 72px); }
+.hero { position: relative; min-height: 100vh; min-height: calc(var(--vh, 1svh) * 100); display: flex; align-items: flex-end; overflow: hidden; padding: 120px 0 clamp(40px, 6vw, 72px); }
 .hero__bg { position: absolute; inset: 0; }
 .hero__bg img { width: 100%; height: 115%; object-fit: cover; object-position: 70% 50%; transform: scale(1.18); transition: transform 2.6s var(--ease); will-change: transform; }
 .hero.in .hero__bg img { transform: scale(1.04); }
@@ -242,7 +242,7 @@ body.menu-open .menu__nav span { transform: none; }
   --q: 0;
   position: sticky; top: calc(var(--stack-top) + var(--i, 0) * var(--stack-gap));
   display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 64px); align-items: center;
-  height: min(620px, calc(100svh - var(--stack-top) - 70px)); min-height: 460px;
+  height: min(620px, calc(calc(var(--vh, 1svh) * 100) - var(--stack-top) - 70px)); min-height: 460px;
   padding: clamp(18px, 2vw, 26px); margin-bottom: 28px;
   background: linear-gradient(160deg, #141414 0%, #0a0a0a 60%); border: 1px solid var(--line); border-radius: 22px;
   box-shadow: 0 -24px 60px rgba(0,0,0,.55);
@@ -501,8 +501,8 @@ body.menu-open .menu__nav span { transform: none; }
 /* ============ 4b. Шари захисту ============ */
 /* Секция высокая, внутри — сцена, прилипшая к экрану. Пока сцена стоит,
    прокрутка двигает --p (0…1), и пластины расходятся. */
-.layers { --p: 0; height: 360svh; position: relative; }
-.layers__pin { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; overflow: hidden; }
+.layers { --p: 0; height: calc(var(--vh, 1svh) * 360); position: relative; }
+.layers__pin { position: sticky; top: 0; height: calc(var(--vh, 1svh) * 100); display: flex; align-items: center; overflow: hidden; }
 .layers__pin::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 55% at 72% 50%, rgba(255,255,255,.07), transparent 70%); pointer-events: none; }
 .layers__grid { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
 .layers__title { font-size: clamp(1.75rem, 4.2vw, 4.2rem); margin-bottom: 18px; }
@@ -517,7 +517,7 @@ body.menu-open .menu__nav span { transform: none; }
 .lyr.is-active .lyr__num { color: var(--text); }
 .lyr.is-active .lyr__text { max-height: 140px; opacity: 1; margin-top: 8px; transition: max-height .7s var(--ease), opacity .7s var(--ease) .1s, margin .6s var(--ease); }
 
-.layers__scene { position: relative; height: min(78svh, 720px); perspective: 1600px; }
+.layers__scene { position: relative; height: min(calc(var(--vh, 1svh) * 78), 720px); perspective: 1600px; }
 .layers__stack {
   position: absolute; left: 50%; top: 64%; width: 0; height: 0; transform-style: preserve-3d;
   transform: rotateX(57deg) rotateZ(calc(-42deg + var(--p) * 16deg));
@@ -580,9 +580,9 @@ body.menu-open .menu__nav span { transform: none; }
   .layers .label { margin-bottom: 14px; }
   .layers__hint { font-size: 14px; margin-bottom: 0; }
   .layers__text { display: contents; }
-  .layers__scene { order: 3; height: 42svh; min-height: 250px; margin: 10px 0 34px; }
+  .layers__scene { order: 3; height: calc(var(--vh, 1svh) * 42); min-height: 250px; margin: 10px 0 34px; }
   .layers__stack { top: 64%; }
-  .plate { --s: min(52vw, 30svh); border-radius: 16px; }
+  .plate { --s: min(52vw, calc(var(--vh, 1svh) * 30)); border-radius: 16px; }
   .layers__list { order: 4; border-top: 0; }
   .lyr { display: none; border: 0; padding: 0; }
   .lyr.is-active { display: grid; }

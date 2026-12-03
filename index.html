@@ -21,7 +21,9 @@
   <link rel="preload" as="image" href="img/hero.webp" media="(min-width: 721px)">
   <link rel="preload" as="image" href="img/hero-mobile.webp" media="(max-width: 720px)">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
+  <!-- Стабильная высота экрана: в Telegram/Google высота меняется при прокрутке (прячется адресная строка), из-за этого страница дёргалась. Запоминаем её один раз; на телефоне обновляем только при повороте. -->
+  <script>(function(){var w=innerWidth,d=document.documentElement,mouse=matchMedia('(hover: hover)').matches;function s(){d.style.setProperty('--vh',innerHeight/100+'px')}s();addEventListener('resize',function(){if(mouse||innerWidth!==w){w=innerWidth;s()}})})();</script>
 </head>
 <body class="is-loading">
 
@@ -421,7 +423,7 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-  <script src="i18n.js?v=10"></script>
-  <script src="script.js?v=10"></script>
+  <script src="i18n.js?v=11"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>
