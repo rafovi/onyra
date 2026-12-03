@@ -669,9 +669,3 @@ body.menu-open .menu__nav span { transform: none; }
 /* 3D-сцена слоёв существует только когда блок рядом с экраном — иначе телефон
    держит её в памяти и пересчитывает при каждом скрытии адресной строки */
 .layers:not(.is-near) .layers__stack { display: none; }
-
-/* Тестовый режим ?lite — без стопки карточек и без слоёв (для сравнения на телефоне) */
-.lite .svc { position: relative; top: auto !important; transform: none; }
-.lite .layers { height: auto; }
-.lite .layers__pin { position: relative; height: auto; padding: 120px 0; }
-.lite .layers__stack { display: none; }
