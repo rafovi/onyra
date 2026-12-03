@@ -3,6 +3,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lite = /[?&]lite\b/.test(location.search); // тестовый режим без стопки и слоёв
+  if (lite) document.documentElement.classList.add('lite');
   const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
   /* ---------- Данные, которые не зависят от языка ---------- */
@@ -230,8 +232,12 @@
   // и innerHeight меняется — из-за этого всё дёргалось. Берём новую высоту только при смене ширины (поворот).
   let VH = innerHeight, lastW = innerWidth;
   addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; VH = innerHeight; } });
+  if (layersSec && 'IntersectionObserver' in window) {
+    new IntersectionObserver(e => { layersSec.classList.toggle('is-near', e[0].isIntersecting); fxRequest(); },
+      { rootMargin: '100% 0px' }).observe(layersSec);
+  } else if (layersSec) layersSec.classList.add('is-near');
   function scrollFx() {
-    if (reduced) return;
+    if (reduced || lite) return;
     // Считаем только когда блок рядом с экраном — на главном экране ничего лишнего не делаем
     const list = $('.services__list'), lr = list && list.getBoundingClientRect();
     if (lr && lr.top < VH * 1.5 && lr.bottom > -VH * .5) {
@@ -250,6 +256,7 @@
         }
         const v = q.toFixed(3);
         if (card.style.getPropertyValue('--q') !== v) card.style.setProperty('--q', v);
+        card.classList.toggle('is-under', q > 0);
       });
     }
 

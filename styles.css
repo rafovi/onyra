@@ -246,9 +246,10 @@ body.menu-open .menu__nav span { transform: none; }
   padding: clamp(18px, 2vw, 26px); margin-bottom: 28px;
   background: linear-gradient(160deg, #141414 0%, #0a0a0a 60%); border: 1px solid var(--line); border-radius: 22px;
   box-shadow: 0 -24px 60px rgba(0,0,0,.55);
-  transform-origin: 50% 0; will-change: transform;
-  transform: translateY(calc(var(--q) * -14px)) scale(calc(1 - var(--q) * .075));
+  transform-origin: 50% 0;
 }
+/* Сдвиг назад включается только у карточки, на которую уже наезжает следующая */
+.svc.is-under { transform: translateY(calc(var(--q) * -14px)) scale(calc(1 - var(--q) * .075)); }
 .svc:last-child { margin-bottom: 0; }
 .svc::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; background: #000; opacity: calc(var(--q) * .62); pointer-events: none; }
 .svc:nth-child(even) .svc__media { order: 2; }
@@ -664,3 +665,13 @@ body.menu-open .menu__nav span { transform: none; }
   .ba__tag, .work__n, .form { backdrop-filter: none; -webkit-backdrop-filter: none; }
   .form { background: #0b0b0b; }
 }
+
+/* 3D-сцена слоёв существует только когда блок рядом с экраном — иначе телефон
+   держит её в памяти и пересчитывает при каждом скрытии адресной строки */
+.layers:not(.is-near) .layers__stack { display: none; }
+
+/* Тестовый режим ?lite — без стопки карточек и без слоёв (для сравнения на телефоне) */
+.lite .svc { position: relative; top: auto !important; transform: none; }
+.lite .layers { height: auto; }
+.lite .layers__pin { position: relative; height: auto; padding: 120px 0; }
+.lite .layers__stack { display: none; }
