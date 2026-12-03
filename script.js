@@ -232,27 +232,30 @@
   addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; VH = innerHeight; } });
   function scrollFx() {
     if (reduced) return;
-    const cards = $$('.svc');
-    // Если карточка выше экрана (маленький телефон), прилипаем ниже нуля, чтобы её низ с кнопкой был виден
-    const list = $('.services__list'), ls = list && getComputedStyle(list);
-    const sTop = ls ? parseFloat(ls.getPropertyValue('--stack-top')) : 96, sGap = ls ? parseFloat(ls.getPropertyValue('--stack-gap')) : 18;
-    cards.forEach((card, i) => {
-      const want = Math.round(Math.min(sTop + i * sGap, VH - card.offsetHeight - 16 + i * sGap));
-      if (card.style.top !== want + 'px') card.style.top = want + 'px';
-    });
-    cards.forEach((card, i) => {
-      const next = cards[i + 1];
-      let q = 0;
-      if (next) {
-        const top = parseFloat(getComputedStyle(card).top) || 0, h = card.offsetHeight;
-        const gap = parseFloat(getComputedStyle(next).top) - top;
-        q = clamp((top + h - next.getBoundingClientRect().top) / (h - gap));
-      }
-      card.style.setProperty('--q', q.toFixed(3));
-    });
+    // Считаем только когда блок рядом с экраном — на главном экране ничего лишнего не делаем
+    const list = $('.services__list'), lr = list && list.getBoundingClientRect();
+    if (lr && lr.top < VH * 1.5 && lr.bottom > -VH * .5) {
+      const cards = $$('.svc');
+      const ls = getComputedStyle(list);
+      const sTop = parseFloat(ls.getPropertyValue('--stack-top')) || 96, sGap = parseFloat(ls.getPropertyValue('--stack-gap')) || 18;
+      // Если карточка выше экрана (маленький телефон), прилипаем ниже нуля, чтобы её низ с кнопкой был виден
+      const tops = cards.map((card, i) => Math.round(Math.min(sTop + i * sGap, VH - card.offsetHeight - 16 + i * sGap)));
+      cards.forEach((card, i) => { if (card.style.top !== tops[i] + 'px') card.style.top = tops[i] + 'px'; });
+      cards.forEach((card, i) => {
+        const next = cards[i + 1];
+        let q = 0;
+        if (next) {
+          const h = card.offsetHeight, gap = tops[i + 1] - tops[i];
+          q = clamp((tops[i] + h - next.getBoundingClientRect().top) / (h - gap));
+        }
+        const v = q.toFixed(3);
+        if (card.style.getPropertyValue('--q') !== v) card.style.setProperty('--q', v);
+      });
+    }
 
     if (!layersSec) return;
     const r = layersSec.getBoundingClientRect();
+    if ((r.top > VH * 1.2 || r.bottom < -VH * .2) && lastLayer !== -1) return;
     const pinH = layersSec.firstElementChild.offsetHeight;
     const p = clamp(-r.top / (r.height - pinH));
     layersSec.style.setProperty('--p', p.toFixed(4));
