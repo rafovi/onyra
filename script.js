@@ -226,6 +226,10 @@
   const easeOut = t => 1 - Math.pow(1 - t, 3);
   const layersSec = $('.layers'), plates = $$('.plate'), layersCount = $('.layers__count');
   let lastLayer = -1;
+  // Высота экрана «без прыжков»: на телефоне панель браузера прячется при прокрутке
+  // и innerHeight меняется — из-за этого всё дёргалось. Берём новую высоту только при смене ширины (поворот).
+  let VH = innerHeight, lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; VH = innerHeight; } });
   function scrollFx() {
     if (reduced) return;
     const cards = $$('.svc');
@@ -233,7 +237,7 @@
     const list = $('.services__list'), ls = list && getComputedStyle(list);
     const sTop = ls ? parseFloat(ls.getPropertyValue('--stack-top')) : 96, sGap = ls ? parseFloat(ls.getPropertyValue('--stack-gap')) : 18;
     cards.forEach((card, i) => {
-      const want = Math.round(Math.min(sTop + i * sGap, innerHeight - card.offsetHeight - 16 + i * sGap));
+      const want = Math.round(Math.min(sTop + i * sGap, VH - card.offsetHeight - 16 + i * sGap));
       if (card.style.top !== want + 'px') card.style.top = want + 'px';
     });
     cards.forEach((card, i) => {
@@ -249,11 +253,12 @@
 
     if (!layersSec) return;
     const r = layersSec.getBoundingClientRect();
-    const p = clamp(-r.top / (r.height - innerHeight));
+    const pinH = layersSec.firstElementChild.offsetHeight;
+    const p = clamp(-r.top / (r.height - pinH));
     layersSec.style.setProperty('--p', p.toFixed(4));
     // Раскрытие: с 4% до 54% пути расстояние между слоями растёт до максимума
     const open = easeOut(clamp((p - .04) / .5));
-    const gapZ = 10 + open * Math.min(95, innerWidth * .15, innerHeight * .11);
+    const gapZ = 10 + open * Math.min(95, innerWidth * .15, VH * .11);
     const active = clamp(Math.floor((p - .06) / .22), 0, 3);
     plates.forEach((pl, i) => {
       const lift = (i === active && open > .5) ? 26 * open : 0;

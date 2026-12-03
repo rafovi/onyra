@@ -647,3 +647,10 @@ body.menu-open .menu__nav span { transform: none; }
   }
 }
 @keyframes heroParallax { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 30vh, 0); } }
+
+/* Телефон: зернистость поверх сайта не анимируем — на мобильных она перерисовывает
+   весь экран 4 раза в секунду и из-за этого дёргается вся страница. */
+@media (max-width: 860px), (hover: none) {
+  body::after { animation: none; inset: 0; }
+  .hero__bg img { will-change: auto; }
+}
