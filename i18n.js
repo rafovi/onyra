@@ -27,6 +27,15 @@ window.I18N = {
         tags: ['Антигравійна плівка', 'Зміна кольору', 'Антихром', 'Тонування'] }
     ],
 
+    'layers.label': 'Як працює захист', 'layers.title': 'Броня у чотири шари.',
+    'layers.hint': 'Прокручуйте — і ми розберемо захист вашого кузова шар за шаром.',
+    layers: [
+      { name: 'Кераміка', th: '≈ 2 мкм', text: 'Тверде скляне покриття. Вода збирається в краплі й скочується, бруд не в’їдається, блиск стає глибшим.' },
+      { name: 'Плівка PPF', th: '≈ 200 мкм', text: 'Прозорий поліуретан бере на себе камінці, піщинки та дрібні подряпини. Сліди від миття затягуються від тепла.' },
+      { name: 'Відполірований лак', th: '≈ 40 мкм', text: 'Перед захистом ми знімаємо павутинку й голограми. Під плівку йде вже ідеально рівна поверхня.' },
+      { name: 'Колір і ґрунт', th: '≈ 60 мкм', text: 'Заводська фарба, заради якої все це. Вона лишається недоторканою — і через роки виглядає як нова.' },
+    ],
+
     'result.label': 'Результат', 'result.title': 'Потягніть повзунок.',
     'result.tab1': 'Кузов', 'result.tab2': 'Оптика', 'result.before': 'До', 'result.after': 'Після',
 
@@ -127,6 +136,15 @@ window.I18N = {
       { en: 'WRAP', name: 'Wrap', img: 'ppf',
         text: 'Paint protection film, color change and window tint. Protection from chips and a style you choose.',
         tags: ['PPF', 'Color change', 'Chrome delete', 'Window tint'] }
+    ],
+
+    'layers.label': 'How protection works', 'layers.title': 'Armour in four layers.',
+    'layers.hint': 'Keep scrolling — we will take your car’s protection apart layer by layer.',
+    layers: [
+      { name: 'Ceramic', th: '≈ 2 µm', text: 'A hard glass-like coating. Water beads up and rolls off, dirt doesn’t stick, and the gloss gets deeper.' },
+      { name: 'PPF film', th: '≈ 200 µm', text: 'Clear polyurethane takes the stones, grit and light scratches. Wash marks heal themselves with heat.' },
+      { name: 'Polished clear coat', th: '≈ 40 µm', text: 'Before protecting, we remove swirls and holograms, so the film goes onto a perfectly level surface.' },
+      { name: 'Colour & primer', th: '≈ 60 µm', text: 'The factory paint all of this is for. It stays untouched — and looks new years later.' },
     ],
 
     'result.label': 'Result', 'result.title': 'Drag the slider.',

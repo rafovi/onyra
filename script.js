@@ -40,9 +40,9 @@
   /* ---------- Отрисовка блоков из данных ---------- */
   const R = {
     services: () => D.services.map((s, i) => `
-      <article class="svc" data-observe>
+      <article class="svc" data-observe style="--i:${i}">
         <div class="svc__media img-reveal" data-reveal><img src="img/${s.img}.webp" alt="${s.name}" loading="lazy"></div>
-        <div>
+        <div class="svc__info">
           <span class="svc__num">0${i + 1} / 03</span>
           <span class="svc__big" data-text="${s.en}">${s.en}</span>
           <h3 class="svc__name" data-reveal>${s.name}</h3>
@@ -51,6 +51,15 @@
           <a href="#packages" class="btn btn--ghost btn--small" data-reveal style="--d:.24s">${D['services.more']} →</a>
         </div>
       </article>`).join(''),
+
+    layers: () => D.layers.map((l, i) => `
+      <li class="lyr">
+        <span class="lyr__num">0${i + 1}</span>
+        <div class="lyr__body">
+          <h3 class="lyr__name">${l.name} <small>${l.th}</small></h3>
+          <p class="lyr__text">${l.text}</p>
+        </div>
+      </li>`).join(''),
 
     packages: () => D.packages.map((p, i) => `
       <article class="pkg ${p.popular ? 'pkg--popular' : ''}" data-reveal style="--d:${i * .12}s">
@@ -210,6 +219,60 @@
     ticking = false;
   }
   addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+
+  /* ---------- Эффекты, привязанные к прокрутке ---------- */
+  // 1) Стопка услуг: когда следующая карточка наезжает, текущая уходит назад (--q 0…1).
+  // 2) «Шари захисту»: пока сцена прилипла, --p 0…1 разводит пластины.
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const layersSec = $('.layers'), plates = $$('.plate'), layersCount = $('.layers__count');
+  let lastLayer = -1;
+  function scrollFx() {
+    if (reduced) return;
+    const cards = $$('.svc');
+    // Если карточка выше экрана (маленький телефон), прилипаем ниже нуля, чтобы её низ с кнопкой был виден
+    const list = $('.services__list'), ls = list && getComputedStyle(list);
+    const sTop = ls ? parseFloat(ls.getPropertyValue('--stack-top')) : 96, sGap = ls ? parseFloat(ls.getPropertyValue('--stack-gap')) : 18;
+    cards.forEach((card, i) => {
+      const want = Math.round(Math.min(sTop + i * sGap, innerHeight - card.offsetHeight - 16 + i * sGap));
+      if (card.style.top !== want + 'px') card.style.top = want + 'px';
+    });
+    cards.forEach((card, i) => {
+      const next = cards[i + 1];
+      let q = 0;
+      if (next) {
+        const top = parseFloat(getComputedStyle(card).top) || 0, h = card.offsetHeight;
+        const gap = parseFloat(getComputedStyle(next).top) - top;
+        q = clamp((top + h - next.getBoundingClientRect().top) / (h - gap));
+      }
+      card.style.setProperty('--q', q.toFixed(3));
+    });
+
+    if (!layersSec) return;
+    const r = layersSec.getBoundingClientRect();
+    const p = clamp(-r.top / (r.height - innerHeight));
+    layersSec.style.setProperty('--p', p.toFixed(4));
+    // Раскрытие: с 4% до 54% пути расстояние между слоями растёт до максимума
+    const open = easeOut(clamp((p - .04) / .5));
+    const gapZ = 10 + open * Math.min(95, innerWidth * .15, innerHeight * .11);
+    const active = clamp(Math.floor((p - .06) / .22), 0, 3);
+    plates.forEach((pl, i) => {
+      const lift = (i === active && open > .5) ? 26 * open : 0;
+      pl.style.setProperty('--z', ((3 - i) * gapZ + lift).toFixed(1) + 'px');
+      pl.classList.toggle('is-active', i === active);
+    });
+    layersSec.classList.toggle('is-open', open > .5);
+    const items = $$('.lyr');
+    if (active !== lastLayer || !items.some(li => li.classList.contains('is-active'))) {
+      lastLayer = active;
+      items.forEach((li, i) => li.classList.toggle('is-active', i === active));
+      layersCount.textContent = '0' + (active + 1);
+    }
+  }
+  let fxTick = false;
+  const fxRequest = () => { if (!fxTick) { fxTick = true; requestAnimationFrame(() => { fxTick = false; scrollFx(); }); } };
+  addEventListener('scroll', fxRequest, { passive: true });
+  addEventListener('resize', fxRequest);
 
   /* ---------- Мобильное меню ---------- */
   const burger = $('.burger');
@@ -506,9 +569,10 @@
   initMap();
 
   /* ---------- Старт ---------- */
-  $$('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+  $$('.lang button').forEach(b => b.addEventListener('click', () => { applyLang(b.dataset.lang); scrollFx(); }));
   $('[data-year]').textContent = new Date().getFullYear();
   applyLang(state.lang);
   onScroll();
+  scrollFx();
   preload();
 })();
