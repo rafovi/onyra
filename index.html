@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ONYRA — детейлінг-студія у Києві</title>
+  <meta name="description" content="ONYRA — детейлінг, мийка та захисні плівки у Києві. Полірування, кераміка, хімчистка салону, антигравійна плівка.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:title" content="ONYRA — Detailing · Wash · Wrap">
+  <meta property="og:description" content="Детейлінг-студія у Києві. Глибокий чорний блиск, що тримається роками.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rafovi.github.io/onyra/">
+  <meta property="og:image" content="https://rafovi.github.io/onyra/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='38' fill='%23fff'%3EO%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/hero.webp" media="(min-width: 721px)">
+  <link rel="preload" as="image" href="img/hero-mobile.webp" media="(max-width: 720px)">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body class="is-loading">
+
+  <!-- Заставка при загрузке -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__logo chrome">ONYRA</div>
+    <div class="preloader__bar"><span></span></div>
+    <div class="preloader__count"><span>0</span>%</div>
+  </div>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="header__inner container">
+      <a href="#top" class="logo" aria-label="ONYRA">
+        <span class="logo__mark">O</span>
+        <span class="logo__text">ONYRA<br>DETAILING</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#services" data-i18n="nav.services">Послуги</a>
+        <a href="#result" data-i18n="nav.result">До / після</a>
+        <a href="#packages" data-i18n="nav.prices">Ціни</a>
+        <a href="#works" data-i18n="nav.works">Роботи</a>
+        <a href="#faq" data-i18n="nav.faq">Питання</a>
+        <a href="#contacts" data-i18n="nav.contacts">Контакти</a>
+      </nav>
+      <div class="header__right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="uk" class="is-active">UA</button>
+          <span>/</span>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <a href="tel:+380001234567" class="icon-btn" aria-label="Phone">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+        </a>
+        <a href="#booking" class="btn btn--small btn--light header__cta" data-i18n="cta.book">Записатися</a>
+        <button type="button" class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="menu" aria-hidden="true">
+    <nav class="menu__nav container">
+      <a href="#services"><small>01</small><span data-i18n="nav.services">Послуги</span></a>
+      <a href="#result"><small>02</small><span data-i18n="nav.result">До / після</span></a>
+      <a href="#packages"><small>03</small><span data-i18n="nav.prices">Ціни</span></a>
+      <a href="#works"><small>04</small><span data-i18n="nav.works">Роботи</span></a>
+      <a href="#faq"><small>05</small><span data-i18n="nav.faq">Питання</span></a>
+      <a href="#contacts"><small>06</small><span data-i18n="nav.contacts">Контакти</span></a>
+    </nav>
+    <div class="menu__foot container">
+      <a href="tel:+380001234567">+380 00 123 45 67</a>
+      <a href="#booking" class="btn btn--light" data-i18n="cta.book">Записатися</a>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- 1. Главный экран -->
+    <section class="hero">
+      <picture class="hero__bg">
+        <source media="(max-width: 720px)" srcset="img/hero-mobile.webp">
+        <img src="img/hero.webp" alt="" width="1672" height="941">
+      </picture>
+      <div class="hero__shade"></div>
+      <div class="hero__content container">
+        <p class="eyebrow hero__eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Детейлінг-студія · Київ</span></p>
+        <h1 class="hero__title" aria-label="ONYRA GLOSS WRAP">
+          <span class="hero__word chrome" data-chars>ONYRA</span>
+          <span class="hero__word hero__word--shift" data-chars>GLOSS</span>
+          <span class="hero__word hero__word--outline" data-chars>WRAP</span>
+        </h1>
+        <div class="hero__bottom">
+          <p class="hero__sub" data-i18n="hero.sub">Детейлінг, мийка та захисні плівки. Повертаємо авто глибокий чорний блиск — і зберігаємо його роками.</p>
+          <div class="hero__btns">
+            <a href="#booking" class="btn btn--light" data-i18n="cta.book">Записатися</a>
+            <a href="#calc" class="btn btn--ghost" data-i18n="cta.calc">Розрахувати ціну</a>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint"><span data-i18n="hero.scroll">Гортайте</span><i></i></a>
+    </section>
+
+    <!-- 2. Бегущая строка -->
+    <div class="marquee marquee--big" aria-hidden="true">
+      <div class="marquee__track">
+        <span>DETAILING</span><b>✦</b><span class="outline">WASH</span><b>✦</b><span>WRAP</span><b>✦</b><span class="outline">CERAMIC</span><b>✦</b><span>KYIV</span><b>✦</b>
+        <span>DETAILING</span><b>✦</b><span class="outline">WASH</span><b>✦</b><span>WRAP</span><b>✦</b><span class="outline">CERAMIC</span><b>✦</b><span>KYIV</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- 3. О студии -->
+    <section class="about section" id="about">
+      <div class="container about__grid">
+        <div>
+          <p class="label" data-reveal><span>01</span><span data-i18n="about.label">Про нас</span></p>
+          <h2 class="title" data-split data-i18n="about.title">Блиск, що не зникає після першого дощу.</h2>
+          <p class="text" data-reveal data-i18n="about.text">ONYRA — студія, де кожне авто проходить через руки майстра, а не через конвеєр. Працюємо вручну, з професійною хімією та світлом, яке не пробачає жодної подряпини.</p>
+        </div>
+        <div class="about__media img-reveal" data-reveal>
+          <img src="img/hero-close.webp" alt="" loading="lazy" width="1672" height="941">
+        </div>
+      </div>
+      <div class="container stats">
+        <div class="stat" data-reveal><b><span data-count="1200">0</span>+</b><span data-i18n="about.s1">авто після нас</span></div>
+        <div class="stat" data-reveal style="--d:.1s"><b><span data-count="7">0</span></b><span data-i18n="about.s2">років досвіду</span></div>
+        <div class="stat" data-reveal style="--d:.2s"><b><span data-count="100">0</span>%</b><span data-i18n="about.s3">ручна робота</span></div>
+        <div class="stat" data-reveal style="--d:.3s"><b><span data-count="4.9" data-decimals="1">0</span>★</b><span data-i18n="about.s4">рейтинг у Google</span></div>
+      </div>
+    </section>
+
+    <!-- 4. Услуги -->
+    <section class="services section" id="services">
+      <div class="container">
+        <p class="label" data-reveal><span>02</span><span data-i18n="services.label">Послуги</span></p>
+        <h2 class="title" data-split data-i18n="services.title">Три напрями. Один стандарт.</h2>
+        <div class="services__list" data-render="services"></div>
+      </div>
+    </section>
+
+    <!-- 5. До / после -->
+    <section class="result section" id="result">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="label" data-reveal><span>03</span><span data-i18n="result.label">Результат</span></p>
+            <h2 class="title" data-split data-i18n="result.title">Потягніть повзунок.</h2>
+          </div>
+          <div class="tabs" role="tablist" data-reveal>
+            <button type="button" class="tab is-active" data-ba="body" data-i18n="result.tab1">Кузов</button>
+            <button type="button" class="tab" data-ba="light" data-i18n="result.tab2">Оптика</button>
+          </div>
+        </div>
+        <div class="ba" data-reveal style="--pos:50%">
+          <img class="ba__img ba__after" src="img/after.webp" alt="" loading="lazy">
+          <img class="ba__img ba__before" src="img/before.webp" alt="" loading="lazy">
+          <span class="ba__tag ba__tag--l" data-i18n="result.before">До</span>
+          <span class="ba__tag ba__tag--r" data-i18n="result.after">Після</span>
+          <div class="ba__line"><span class="ba__knob">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
+          </span></div>
+          <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Before / After">
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Пакеты -->
+    <section class="packages section" id="packages">
+      <div class="container">
+        <p class="label" data-reveal><span>04</span><span data-i18n="packages.label">Пакети</span></p>
+        <h2 class="title" data-split data-i18n="packages.title">Обирайте рівень блиску.</h2>
+        <div class="packages__grid" data-render="packages"></div>
+      </div>
+    </section>
+
+    <!-- 7. Калькулятор -->
+    <section class="calc section" id="calc">
+      <div class="container">
+        <p class="label" data-reveal><span>05</span><span data-i18n="calc.label">Калькулятор</span></p>
+        <h2 class="title" data-split data-i18n="calc.title">Порахуйте вартість за 10 секунд.</h2>
+        <div class="calc__grid">
+          <div class="calc__options" data-reveal>
+            <p class="calc__step"><span>1</span><span data-i18n="calc.step1">Тип кузова</span></p>
+            <div class="segmented" data-render="bodies"></div>
+            <p class="calc__step"><span>2</span><span data-i18n="calc.step2">Послуги</span></p>
+            <div class="calc__services" data-render="calcServices"></div>
+          </div>
+          <aside class="calc__result" data-reveal style="--d:.15s">
+            <p class="calc__result-label" data-i18n="calc.total">Орієнтовна вартість</p>
+            <p class="calc__total"><span class="calc__from" data-i18n="calc.from">від</span> <b data-total>0</b> ₴</p>
+            <ul class="calc__chosen" data-chosen></ul>
+            <p class="calc__note" data-i18n="calc.note">Точну ціну назвемо після огляду авто — вона залежить від розміру та стану лаку.</p>
+            <a href="#booking" class="btn btn--light btn--block" data-calc-book data-i18n="calc.btn">Записатися з цим розрахунком</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Галерея работ -->
+    <section class="works section" id="works">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="label" data-reveal><span>06</span><span data-i18n="works.label">Роботи</span></p>
+            <h2 class="title" data-split data-i18n="works.title">Результат, який видно.</h2>
+          </div>
+          <div class="works__ctrl" data-reveal>
+            <span class="works__count"><b data-works-cur>01</b> / <span data-works-total>05</span></span>
+            <button type="button" class="round-btn" data-works-prev aria-label="Prev">←</button>
+            <button type="button" class="round-btn" data-works-next aria-label="Next">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="works__track" data-render="works"></div>
+      <div class="container"><div class="works__progress"><span></span></div></div>
+    </section>
+
+    <!-- 9. Материалы и гарантия -->
+    <section class="materials section">
+      <div class="container">
+        <p class="label" data-reveal><span>07</span><span data-i18n="mat.label">Матеріали та гарантія</span></p>
+        <h2 class="title" data-split data-i18n="mat.title">Працюємо лише з тим, у що віримо.</h2>
+        <div class="guarantee">
+          <div data-reveal><b data-i18n="mat.g1v">1 рік</b><span data-i18n="mat.g1">гарантії на наші роботи</span></div>
+          <div data-reveal style="--d:.1s"><b data-i18n="mat.g2v">5–7 років</b><span data-i18n="mat.g2">гарантії виробника на плівку</span></div>
+          <div data-reveal style="--d:.2s"><b data-i18n="mat.g3v">Пн–Нд</b><span data-i18n="mat.g3">працюємо з 09:00 до 21:00</span></div>
+        </div>
+      </div>
+      <div class="marquee marquee--brands" aria-hidden="true">
+        <div class="marquee__track">
+          <span>KOCH-CHEMIE</span><b>·</b><span>GYEON</span><b>·</b><span>XPEL</span><b>·</b><span>LLUMAR</span><b>·</b><span>RUPES</span><b>·</b><span>CARPRO</span><b>·</b>
+          <span>KOCH-CHEMIE</span><b>·</b><span>GYEON</span><b>·</b><span>XPEL</span><b>·</b><span>LLUMAR</span><b>·</b><span>RUPES</span><b>·</b><span>CARPRO</span><b>·</b>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Подарочный сертификат -->
+    <section class="gift section" id="gift">
+      <div class="container gift__grid">
+        <div>
+          <p class="label" data-reveal><span>08</span><span data-i18n="gift.label">Подарунок</span></p>
+          <h2 class="title" data-split data-i18n="gift.title">Подаруйте блиск.</h2>
+          <p class="text" data-reveal data-i18n="gift.text">Сертифікат на будь-яку суму або послугу. Ідеальний подарунок для того, хто любить своє авто.</p>
+          <div class="chips" data-reveal>
+            <button type="button" class="chip" data-gift="2000">2 000 ₴</button>
+            <button type="button" class="chip is-active" data-gift="5000">5 000 ₴</button>
+            <button type="button" class="chip" data-gift="10000">10 000 ₴</button>
+          </div>
+          <a href="#booking" class="btn btn--light" data-gift-book data-reveal data-i18n="gift.btn">Замовити сертифікат</a>
+        </div>
+        <div class="gift__stage" data-reveal>
+          <button type="button" class="gcard" aria-label="Gift card">
+            <span class="gcard__inner">
+              <span class="gcard__face gcard__front">
+                <span class="gcard__top"><span class="logo__mark">O</span><span>GIFT CARD</span></span>
+                <span class="gcard__brand chrome">ONYRA</span>
+                <span class="gcard__bottom"><span>DETAILING · WASH · WRAP</span><span>№ 0001</span></span>
+              </span>
+              <span class="gcard__face gcard__back">
+                <span class="gcard__muted" data-i18n="gift.nominal">Номінал</span>
+                <span class="gcard__amount"><b data-gift-amount>5 000</b> ₴</span>
+                <span class="gcard__muted" data-i18n="gift.valid">Діє 12 місяців на будь-які послуги студії</span>
+                <span class="gcard__code">ON-5000-XXXX</span>
+              </span>
+            </span>
+          </button>
+          <p class="gift__hint" data-i18n="gift.hint">Натисніть на картку, щоб перевернути</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Отзывы -->
+    <section class="reviews section">
+      <div class="container">
+        <p class="label" data-reveal><span>09</span><span data-i18n="reviews.label">Відгуки</span></p>
+        <h2 class="title" data-split data-i18n="reviews.title">Що кажуть клієнти.</h2>
+        <div class="reviews__grid" data-render="reviews"></div>
+      </div>
+    </section>
+
+    <!-- 12. Частые вопросы -->
+    <section class="faq section" id="faq">
+      <div class="container faq__grid">
+        <div>
+          <p class="label" data-reveal><span>10</span><span data-i18n="faq.label">Питання</span></p>
+          <h2 class="title" data-split data-i18n="faq.title">Часті питання.</h2>
+        </div>
+        <div class="faq__list" data-render="faq"></div>
+      </div>
+    </section>
+
+    <!-- 13. Запись -->
+    <section class="booking section" id="booking">
+      <div class="booking__bg"><img src="img/hero-1.webp" alt="" loading="lazy"></div>
+      <div class="container booking__grid">
+        <div>
+          <p class="label" data-reveal><span>11</span><span data-i18n="booking.label">Запис</span></p>
+          <h2 class="title" data-split data-i18n="booking.title">Залиште заявку.</h2>
+          <p class="text" data-reveal data-i18n="booking.text">Оберіть послугу, дату й час — ми підтвердимо запис протягом 15 хвилин.</p>
+          <div class="booking__call" data-reveal>
+            <span data-i18n="booking.call">Або зателефонуйте</span>
+            <a href="tel:+380001234567">+380 00 123 45 67</a>
+          </div>
+        </div>
+        <form class="form" novalidate data-reveal>
+          <div class="form__row">
+            <label class="field"><span data-i18n="form.name">Ваше ім'я</span><input type="text" name="name" autocomplete="name" required><em class="field__err" data-i18n="form.errName">Вкажіть ім'я</em></label>
+            <label class="field"><span data-i18n="form.phone">Телефон</span><input type="tel" name="phone" autocomplete="tel" placeholder="+380" required><em class="field__err" data-i18n="form.errPhone">Вкажіть коректний телефон</em></label>
+          </div>
+          <div class="form__row">
+            <label class="field"><span data-i18n="form.car">Автомобіль</span><input type="text" name="car" data-i18n-ph="form.carPh" placeholder="Наприклад, BMW X5"></label>
+            <div class="field"><span data-i18n="form.body">Тип кузова</span><select name="body" data-render="bodySelect"></select></div>
+          </div>
+          <div class="field"><span data-i18n="form.service">Послуга</span><select name="service" data-render="serviceSelect"></select></div>
+          <div class="form__row">
+            <label class="field"><span data-i18n="form.date">Дата</span><input type="date" name="date" required><em class="field__err" data-i18n="form.errDate">Оберіть дату</em></label>
+            <div class="field"><span data-i18n="form.time">Час</span>
+              <div class="slots" data-slots></div>
+              <em class="field__err" data-i18n="form.errTime">Оберіть час</em>
+            </div>
+          </div>
+          <label class="field"><span data-i18n="form.comment">Коментар</span><textarea name="comment" rows="1" data-i18n-ph="form.commentPh" placeholder="Побажання"></textarea></label>
+          <button type="submit" class="btn btn--light btn--block" data-i18n="form.submit">Надіслати заявку</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 14. Контакты -->
+    <section class="contacts section" id="contacts">
+      <div class="container">
+        <p class="label" data-reveal><span>12</span><span data-i18n="contacts.label">Контакти</span></p>
+        <h2 class="title" data-split data-i18n="contacts.title">Чекаємо на вас.</h2>
+        <div class="contacts__grid">
+          <div class="contact" data-reveal>
+            <h3 data-i18n="contacts.address">Адреса</h3>
+            <p data-i18n="contacts.addressV">вул. Нічна, 7, Київ</p>
+            <p class="muted" data-i18n="contacts.hours">Пн–Нд, 09:00–21:00</p>
+            <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.4662,30.5146" target="_blank" rel="noopener" data-i18n="contacts.route">Прокласти маршрут →</a>
+          </div>
+          <div class="contact" data-reveal style="--d:.1s">
+            <h3 data-i18n="contacts.phone">Телефон і пошта</h3>
+            <p><a href="tel:+380001234567">+380 00 123 45 67</a></p>
+            <p><a href="mailto:hello@onyra.studio">hello@onyra.studio</a></p>
+          </div>
+          <div class="contact" data-reveal style="--d:.2s">
+            <h3 data-i18n="contacts.messengers">Месенджери</h3>
+            <p class="contact__links"><a href="#" class="link">Telegram</a><a href="#" class="link">WhatsApp</a><a href="#" class="link">Viber</a></p>
+          </div>
+          <div class="contact" data-reveal style="--d:.3s">
+            <h3 data-i18n="contacts.social">Соцмережі</h3>
+            <p class="contact__links"><a href="#" class="link">Instagram</a><a href="#" class="link">TikTok</a><a href="#" class="link">YouTube</a></p>
+          </div>
+        </div>
+        <div class="map img-reveal" data-reveal>
+          <div class="map__canvas" id="map" role="region" aria-label="Map"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал с большим названием -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <p class="footer__claim" data-i18n="footer.claim">ONYRA — детейлінг-студія та центр догляду за авто у Києві.</p>
+        <a href="#booking" class="btn btn--light" data-i18n="cta.book">Записатися</a>
+      </div>
+      <div class="footer__giant" aria-hidden="true">
+        <span class="chrome" data-chars>ONYRA</span><span class="outline" data-chars>DETAILING</span>
+      </div>
+      <div class="footer__tags">
+        <span>DETAILING</span><span>WASH</span><span>WRAP</span><span>KYIV</span>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> ONYRA. <span data-i18n="footer.concept">Концепт-сайт для портфоліо.</span></span>
+        <a href="#top" class="link" data-i18n="footer.top">Нагору ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Окно после заявки -->
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal__box">
+      <button type="button" class="modal__close" data-close aria-label="Close">×</button>
+      <p class="modal__icon">✓</p>
+      <h3 id="modal-title" data-i18n="modal.title">Заявку сформовано!</h3>
+      <p class="muted" data-i18n="modal.text">Надішліть її нам у месенджер — і ми підтвердимо запис.</p>
+      <pre class="modal__msg" data-msg></pre>
+      <div class="modal__btns">
+        <a class="btn btn--light" target="_blank" rel="noopener" data-share="tg">Telegram</a>
+        <a class="btn btn--ghost" target="_blank" rel="noopener" data-share="wa">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="i18n.js?v=2"></script>
+  <script src="script.js?v=2"></script>
+</body>
+</html>
