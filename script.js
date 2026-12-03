@@ -137,16 +137,18 @@
   /* ---------- Появление при прокрутке ---------- */
   // Анимация блока стартует только когда его фото уже загружены, иначе фото «выскакивает» без анимации
   function whenImagesReady(el, cb) {
-    const imgs = $$('img', el).filter(i => !i.complete);
-    if (!imgs.length) return cb();
-    let left = imgs.length, done = false;
-    const finish = () => { if (!done) { done = true; cb(); } };
-    imgs.forEach(i => {
+    const imgs = $$('img', el);
+    let done = false;
+    // Старт анимации — через 2 кадра, чтобы браузер успел нарисовать «закрытое» состояние
+    const finish = () => { if (done) return; done = true; requestAnimationFrame(() => requestAnimationFrame(cb)); };
+    if (!imgs.length) return finish();
+    // Ждём, пока фото не только скачается, но и будет распаковано браузером (decode)
+    const ready = imgs.map(i => {
       i.loading = 'eager';
-      const one = () => { if (--left <= 0) finish(); };
-      i.addEventListener('load', one, { once: true });
-      i.addEventListener('error', one, { once: true });
+      const loaded = i.complete ? Promise.resolve() : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); });
+      return loaded.then(() => (i.decode ? i.decode().catch(() => {}) : null));
     });
+    Promise.all(ready).then(finish);
     setTimeout(finish, 4000); // на очень медленном интернете не ждём вечно
   }
   const io = new IntersectionObserver(entries => {
