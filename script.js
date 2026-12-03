@@ -208,14 +208,13 @@
   }
 
   /* ---------- Шапка: прячется при прокрутке вниз ---------- */
-  const header = $('.header'), heroBg = $('.hero__bg');
+  const header = $('.header');
   let lastY = 0, ticking = false;
   function onScroll() {
     const y = scrollY;
     header.classList.toggle('is-scrolled', y > 40);
     header.classList.toggle('is-hidden', y > 500 && y > lastY && !document.body.classList.contains('menu-open'));
     lastY = y;
-    if (!reduced && y < innerHeight * 1.2) heroBg.style.transform = `translate3d(0, ${y * .3}px, 0)`;
     ticking = false;
   }
   addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });

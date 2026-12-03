@@ -638,3 +638,12 @@ body.menu-open .menu__nav span { transform: none; }
   .lyr__text { max-height: none; opacity: 1; margin-top: 8px; }
   .svc { position: relative; top: auto; transform: none; margin-bottom: 28px; }
 }
+
+/* Параллакс фона на главном экране: двигает сам браузер (плавно, без скрипта).
+   Только на компьютере; на телефоне фото стоит на месте. */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+    .hero__bg { animation: heroParallax linear both; animation-timeline: scroll(root); animation-range: 0 100vh; will-change: transform; }
+  }
+}
+@keyframes heroParallax { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 30vh, 0); } }
