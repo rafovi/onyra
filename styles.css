@@ -332,7 +332,7 @@ body.menu-open .menu__nav span { transform: none; }
 .works__ctrl { display: flex; align-items: center; gap: 12px; }
 .works__count { font-family: var(--font-d); font-size: 14px; color: var(--muted); margin-right: 12px; }
 .works__count b { color: #fff; }
-.works__track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--pad); scroll-padding: 0 var(--pad); scrollbar-width: none; cursor: grab; }
+.works__track { display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 0 var(--pad); scroll-padding: 0 var(--pad); scrollbar-width: none; cursor: grab; }
 .works__track::-webkit-scrollbar { display: none; }
 .works__track.is-drag { cursor: grabbing; scroll-snap-type: none; }
 .works__track.is-drag * { pointer-events: none; }
